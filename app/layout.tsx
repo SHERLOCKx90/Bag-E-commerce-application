@@ -11,6 +11,7 @@ import {
 import { Inter } from "next/font/google";
 import './globals.css'
 import { Button } from '@/components/ui/button'
+import { ShimmerButton } from '@/components/ui/shimmer-button';
 
 const inter = Inter({
   subsets: ["latin"],
@@ -30,13 +31,13 @@ export default function RootLayout({
 }>) {
   return (
     <ClerkProvider>
-      <html lang="en">
-        <body className={`${inter.variable} antialiased`}>
-          <header className="flex justify-end items-center p-4 gap-4 h-16 sticky top-0 z-10 backdrop-blur-sm bg-white/70 dark:bg-black/70 border-b border-b-gray-200 dark:border-b-gray-800">
+      <html lang="en" className={`${inter.variable}`}>
+        <body className={`${inter.className} antialiased`}>
+          <header className="flex justify-end items-center p-4 gap-4 h-16 sticky top-0 z-10 backdrop-blur-sm bg-white/20 dark:bg-black/20 border-b border-b-gray-200 dark:border-b-gray-800">
             <SignedOut>
               <SignInButton />
               <SignUpButton>
-                <Button>Join Now</Button>
+                <ShimmerButton className='px-4 py-2 text-sm font-semibold'>Join Now</ShimmerButton>
               </SignUpButton>
             </SignedOut>
             <SignedIn>
